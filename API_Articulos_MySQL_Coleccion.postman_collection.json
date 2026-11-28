@@ -1,18 +1,12 @@
-
 {
   "info": {
+    "_postman_id": "777a0f25-8bc2-42b8-88d1-933f0cd640e6",
     "name": "Articulo API MySQL",
-    "_postman_id": "abcd1234-5678-90ef-ghij-klmnopqrstuv",
     "description": "API para administrar artículos mediante CRUD con Spring Boot y MySQL.",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "44604590",
+    "_collection_link": "https://go.postman.co/collection/44604590-777a0f25-8bc2-42b8-88d1-933f0cd640e6?source=collection_link"
   },
-  "variable": [
-    {
-      "key": "articuloId",
-      "value": "",
-      "type": "string"
-    }
-  ],
   "item": [
     {
       "name": "GET - Listar todos los artículos",
@@ -20,13 +14,13 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8080/api/articulos",
-          "protocol": "http",
-          "host": ["localhost"],
-          "port": "8080",
-          "path": ["api", "articulos"]
+          "raw": "{{baseUrl}}",
+          "host": [
+            "{{baseUrl}}"
+          ]
         }
-      }
+      },
+      "response": []
     },
     {
       "name": "GET - Buscar artículo por ID",
@@ -34,13 +28,16 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8080/api/articulos/{{articuloId}}",
-          "protocol": "http",
-          "host": ["localhost"],
-          "port": "8080",
-          "path": ["api", "articulos", "{{articuloId}}"]
+          "raw": "{{baseUrl}}/{{articuloId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "{{articuloId}}"
+          ]
         }
-      }
+      },
+      "response": []
     },
     {
       "name": "POST - Registrar nuevo producto",
@@ -48,17 +45,24 @@
         {
           "listen": "test",
           "script": {
-            "type": "text/javascript",
             "exec": [
-              "pm.test('Estado 200 OK', function () {",
-              "    pm.response.to.have.status(200);",
-              "});",
-              "if (pm.response.code === 200) {",
-              "    const articulo = pm.response.json();",
-              "    pm.collectionVariables.set('articuloId', articulo.id);",
-              "    console.log('ID guardado automáticamente:', articulo.id);",
-              "}"
-            ]
+              "\r",
+              "pm.test(\"El artículo se creó correctamente\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "if (pm.response.code === 200) {\r",
+              "    const articulo = pm.response.json();\r",
+              "\r",
+              "    pm.collectionVariables.set(\"articuloId\", articulo.id);\r",
+              "\r",
+              "    console.log(\"ID guardado automáticamente:\", articulo.id);\r",
+              "}\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
           }
         }
       ],
@@ -76,13 +80,13 @@
           "raw": "{\n  \"nombre\": \"Tablet Chichilo\",\n  \"precio\": 350000\n}"
         },
         "url": {
-          "raw": "http://localhost:8080/api/articulos",
-          "protocol": "http",
-          "host": ["localhost"],
-          "port": "8080",
-          "path": ["api", "articulos"]
+          "raw": "{{baseUrl}}",
+          "host": [
+            "{{baseUrl}}"
+          ]
         }
-      }
+      },
+      "response": []
     },
     {
       "name": "PUT - Modificar artículo existente",
@@ -97,16 +101,19 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"nombre\": \"Tablet Chichilo\",\n  \"precio\": 420000\n}"
+          "raw": "{\n    \"nombre\": \"Monitor 32 pulgadas\",\n    \"precio\": 320000\n}"
         },
         "url": {
-          "raw": "http://localhost:8080/api/articulos/{{articuloId}}",
-          "protocol": "http",
-          "host": ["localhost"],
-          "port": "8080",
-          "path": ["api", "articulos", "{{articuloId}}"]
+          "raw": "{{baseUrl}}/{{articuloId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "{{articuloId}}"
+          ]
         }
-      }
+      },
+      "response": []
     },
     {
       "name": "DELETE - Eliminar artículo",
@@ -114,13 +121,157 @@
         "method": "DELETE",
         "header": [],
         "url": {
-          "raw": "http://localhost:8080/api/articulos/{{articuloId}}",
-          "protocol": "http",
-          "host": ["localhost"],
-          "port": "8080",
-          "path": ["api", "articulos", "{{articuloId}}"]
+          "raw": "{{baseUrl}}/{{articuloId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "{{articuloId}}"
+          ]
         }
+      },
+      "response": []
+    },
+    {
+      "name": "Registrar segundo producto",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"El artículo se creó correctamente\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "if (pm.response.code === 200) {\r",
+              "    const articulo = pm.response.json();\r",
+              "\r",
+              "    pm.collectionVariables.set(\"articuloId\", articulo.id);\r",
+              "\r",
+              "    console.log(\"ID guardado automáticamente:\", articulo.id);\r",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"nombre\": \"Monitor 32 pulgadas \",\r\n    \"precio\": 280000\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}",
+          "host": [
+            "{{baseUrl}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Buscar artículo inexistente",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/999999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "999999"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Modificar artículo inexistente",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"nombre\": \"Artículo inexistente\",\r\n    \"precio\": 150000\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/999999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "999999"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Eliminar artículo inexistente",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/999999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "999999"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
       }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
+    },
+    {
+      "key": "articuloId",
+      "value": "",
+      "type": "default"
     }
   ]
 }
