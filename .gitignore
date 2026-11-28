@@ -1,0 +1,12 @@
+# Maven
+**/target/
+
+# Configuracion local
+**/application.properties
+!articulo-api-mysql-funcional/src/main/resources/application.properties
+
+# Configuracion de VS Code
+**/.vscode/
+
+# IntelliJ
+.idea/
