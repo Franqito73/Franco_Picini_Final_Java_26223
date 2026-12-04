@@ -146,7 +146,7 @@ Se realizaron pruebas de creación, consulta, modificación y eliminación de ar
 
 Enlace al video de demostración:
 
-**[PENDIENTE: agregar enlace de YouTube]**
+
 
 ## Autor
 
